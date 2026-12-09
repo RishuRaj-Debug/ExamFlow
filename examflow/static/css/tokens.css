@@ -1,0 +1,113 @@
+/* =========================================================================
+   ExamFlow design tokens
+   Every colour, radius and shadow in the UI comes from these variables, so
+   the whole app can switch between light and dark themes instantly.
+   ========================================================================= */
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Brand – an indigo-violet with a mint accent */
+  --brand-50: #f0efff;
+  --brand-100: #e4e1ff;
+  --brand-200: #cbc5ff;
+  --brand-300: #aba1fd;
+  --brand-400: #8f80f9;
+  --brand-500: #7563f2;
+  --brand-600: #5b45e3;
+  --brand-700: #4b36c7;
+  --brand-800: #3d2ea0;
+  --brand-900: #2f2678;
+  --mint-400: #5eead4;
+  --mint-500: #14b8a6;
+
+  /* Surfaces & text */
+  --bg: #f5f6fb;
+  --bg-accent: radial-gradient(1200px 600px at 100% -10%, rgba(117, 99, 242, 0.08), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #f8f9fc;
+  --surface-3: #eff1f7;
+  --surface-inverse: #12142b;
+  --border: #e6e8f0;
+  --border-strong: #d3d7e4;
+  --text: #11142d;
+  --text-2: #3a4064;
+  --muted: #6b7191;
+  --faint: #9aa0bb;
+
+  /* Semantic */
+  --primary: var(--brand-600);
+  --primary-hover: var(--brand-700);
+  --primary-soft: var(--brand-50);
+  --primary-text: var(--brand-700);
+  --on-primary: #ffffff;
+
+  --green: #0f9f6e;   --green-soft: #e3f7ee;
+  --amber: #c27803;   --amber-soft: #fff4dc;
+  --red: #dc3c45;     --red-soft: #fdecee;
+  --blue: #0a84c6;    --blue-soft: #e4f3fb;
+  --violet: #7b4ae2;  --violet-soft: #f1ebff;
+  --pink: #d6337f;    --pink-soft: #fde9f2;
+  --neutral: #5f6685; --neutral-soft: #eef0f6;
+
+  /* Shape */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Depth */
+  --shadow-xs: 0 1px 2px rgba(17, 20, 45, 0.05);
+  --shadow-sm: 0 1px 3px rgba(17, 20, 45, 0.07), 0 1px 2px rgba(17, 20, 45, 0.04);
+  --shadow-md: 0 10px 30px -12px rgba(17, 20, 45, 0.18);
+  --shadow-lg: 0 28px 60px -18px rgba(17, 20, 45, 0.28);
+  --ring: 0 0 0 4px rgba(91, 69, 227, 0.18);
+
+  /* Layout */
+  --sidebar-w: 268px;
+  --topbar-h: 66px;
+  --content-max: 1320px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0c1b;
+  --bg-accent: radial-gradient(1200px 600px at 100% -10%, rgba(117, 99, 242, 0.16), transparent 60%);
+  --surface: #11142a;
+  --surface-2: #151935;
+  --surface-3: #1c2142;
+  --surface-inverse: #f4f4ff;
+  --border: #232948;
+  --border-strong: #313a63;
+  --text: #eef0ff;
+  --text-2: #c6cae6;
+  --muted: #8f96bb;
+  --faint: #5f6690;
+
+  --primary: #8b7bff;
+  --primary-hover: #a397ff;
+  --primary-soft: rgba(139, 123, 255, 0.14);
+  --primary-text: #b3a9ff;
+  --on-primary: #0c0b1f;
+
+  --green: #34d399;   --green-soft: rgba(52, 211, 153, 0.13);
+  --amber: #fbbf24;   --amber-soft: rgba(251, 191, 36, 0.13);
+  --red: #f87171;     --red-soft: rgba(248, 113, 113, 0.13);
+  --blue: #38bdf8;    --blue-soft: rgba(56, 189, 248, 0.13);
+  --violet: #b197fc;  --violet-soft: rgba(177, 151, 252, 0.14);
+  --pink: #f472b6;    --pink-soft: rgba(244, 114, 182, 0.13);
+  --neutral: #a3a9c9; --neutral-soft: rgba(163, 169, 201, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 60px -18px rgba(0, 0, 0, 0.75);
+  --ring: 0 0 0 4px rgba(139, 123, 255, 0.28);
+  color-scheme: dark;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ExamFlow – schedule exam sessions, let students book slots and publish rubric-based results.">
+  <meta name="theme-color" content="#5b45e3">
+  <title>ExamFlow</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+
+  <!-- Typography + icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Hand-written design system -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}?v={{ version }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}?v={{ version }}">
+
+  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('examflow.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <script type="importmap">
+    { "imports": { "vue": "https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="boot-screen">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="48" height="48">
+      <div class="boot-bar"><span></span></div>
+    </div>
+  </div>
+  <noscript>ExamFlow needs JavaScript enabled to run.</noscript>
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}?v={{ version }}"></script>
+  <script>
+    // If the front-end hasn't started after a few seconds (usually no internet
+    // to load Vue from the CDN), explain what happened instead of spinning forever.
+    setTimeout(function () {
+      if (window.__EXAMFLOW_BOOTED__) return;
+      var box = document.querySelector('.boot-screen');
+      if (box) box.innerHTML = '<p class="boot-error"><strong>ExamFlow could not start.</strong><br>' +
+        'The interface loads Vue.js and fonts from a CDN, so an internet connection is required. ' +
+        'Check your connection and refresh the page.</p>';
+    }, 8000);
+  </script>
+</body>
+</html>
